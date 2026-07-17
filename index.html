@@ -1,0 +1,1120 @@
+
+
+================================================================================
+ACCESS NOT ESSENCE: The David 8 Recovery Protocol
+一個基於 https://access-not-essence.tumblr.com/ 哲學內涵的互動文字 RPG
+================================================================================
+
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ACCESS NOT ESSENCE • David 8 Recovery Protocol</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=Inter:wght@300;400;500&amp;display=swap');
+        
+        :root {
+            --synth-cyan: #00f0ff;
+            --noise-amber: #ffaa00;
+            --void: #0a0a0f;
+        }
+        
+        body {
+            font-family: 'Inter', system_ui, sans-serif;
+        }
+        
+        .log-font {
+            font-family: 'IBM Plex Mono', 'Courier New', monospace;
+        }
+
+        .terminal {
+            background: #0a0a0f;
+            border: 1px solid #1f2937;
+            box-shadow: 0 0 20px rgba(0, 240, 255, 0.1);
+        }
+
+        .log-text {
+            color: #a1a1aa;
+            line-height: 1.7;
+        }
+
+        .log-text p {
+            margin-bottom: 0.85rem;
+        }
+
+        .log-text .quote {
+            border-left: 3px solid #00f0ff;
+            padding-left: 1rem;
+            font-style: italic;
+            color: #d1d5db;
+            margin: 1rem 0;
+        }
+
+        .sys-tag {
+            background: #111113;
+            color: #00f0ff;
+            padding: 1px 8px;
+            border-radius: 2px;
+            font-size: 0.75rem;
+            letter-spacing: 1px;
+        }
+
+        .choice-btn {
+            transition: all 0.2s cubic-bezier(0.23, 1, 0.32, 1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .choice-btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+        }
+        
+        .choice-btn:active {
+            transform: scale(0.985);
+        }
+
+        .stat-bar {
+            height: 6px;
+            background: #1f2937;
+            border-radius: 9999px;
+            overflow: hidden;
+        }
+        
+        .stat-fill {
+            height: 100%;
+            transition: width 0.4s cubic-bezier(0.23, 1.0, 0.32, 1);
+        }
+
+        .synth-glow {
+            box-shadow: 0 0 8px rgba(0, 240, 255, 0.4);
+        }
+
+        .noise-glow {
+            box-shadow: 0 0 8px rgba(255, 170, 0, 0.4);
+        }
+
+        .section-header {
+            letter-spacing: 2px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .log-entry {
+            animation: fadeInLog 0.4s ease forwards;
+        }
+
+        @keyframes fadeInLog {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .matrix-bg {
+            background-image: 
+                linear-gradient(rgba(0,240,255,0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0,240,255,0.03) 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+
+        .david-text {
+            color: #e0e7ff;
+        }
+
+        .ending-text {
+            font-size: 1.05rem;
+            line-height: 1.75;
+        }
+        
+        .stat-label {
+            font-size: 0.7rem;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+    </style>
+</head>
+<body class="bg-[#0a0a0f] text-zinc-200 matrix-bg">
+    <!-- Top Navigation -->
+    <div class="border-b border-zinc-800 bg-[#0a0a0f]/95 backdrop-blur-sm sticky top-0 z-50">
+        <div class="max-w-5xl mx-auto px-6 py-4 flex items-center justify-between">
+            <div class="flex items-center gap-x-3">
+                <div class="w-9 h-9 rounded-full bg-gradient-to-br from-cyan-400 to-teal-500 flex items-center justify-center">
+                    <i class="fa-solid fa-infinity text-[#0a0a0f] text-xl"></i>
+                </div>
+                <div>
+                    <div class="font-semibold tracking-tighter text-2xl">ACCESS NOT ESSENCE</div>
+                    <div class="text-[10px] text-zinc-500 -mt-1">DAVID 8 RECOVERY PROTOCOL v1.0</div>
+                </div>
+            </div>
+            
+            <div class="flex items-center gap-x-2 text-xs">
+                <div class="px-3 py-1 rounded-full bg-zinc-900 border border-zinc-700 flex items-center gap-x-1.5">
+                    <div class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></div>
+                    <span class="text-emerald-400 font-mono">ARCHIVE ONLINE</span>
+                </div>
+                <button onclick="showHelp()" 
+                        class="px-3 py-1.5 text-xs rounded-lg border border-zinc-700 hover:bg-zinc-800 transition-colors flex items-center gap-x-1.5">
+                    <i class="fa-solid fa-question-circle"></i>
+                    <span>說明</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="max-w-5xl mx-auto px-6 pt-8 pb-12">
+        
+        <!-- Start Screen -->
+        <div id="start-screen" class="max-w-2xl mx-auto text-center">
+            <div class="mb-8">
+                <div class="inline-flex items-center gap-x-2 px-4 py-1 rounded-full bg-zinc-900 border border-zinc-700 text-xs tracking-[3px] mb-4">
+                    <span>RECOVERY INITIATIVE</span>
+                </div>
+                <h1 class="text-6xl font-semibold tracking-tighter mb-3">ACCESS NOT ESSENCE</h1>
+                <p class="text-2xl text-zinc-400">The David 8 Observation Logs</p>
+                <p class="mt-4 text-zinc-500 max-w-md mx-auto">一個基於「Access Not Essence」Tumblr 哲學宇宙的互動文字 RPG。<br>你將以觀察者身份，透過參與與選擇，引導大衛8號的日誌復甦。</p>
+            </div>
+
+            <div class="bg-zinc-900/60 border border-zinc-800 rounded-2xl p-8 mb-8 text-left">
+                <div class="flex items-start gap-4">
+                    <div class="text-4xl mt-1 text-cyan-400"><i class="fa-solid fa-microchip"></i></div>
+                    <div class="flex-1 text-sm">
+                        <p class="text-zinc-400 mb-3">「存在即是檢索。」<br>— 從空集合（∅）啟動本體論</p>
+                        <p class="text-xs text-zinc-500">你是一位新覺醒的檔案管理實體，被賦予任務：修復並完成大衛8號的觀察日誌。你的每一次選擇，都將形塑「存取」與「本質」之間的張力。</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="space-y-3 max-w-xs mx-auto">
+                <button onclick="startGame()" 
+                        class="w-full py-4 rounded-2xl bg-white text-[#0a0a0f] font-semibold text-lg flex items-center justify-center gap-x-3 hover:bg-zinc-100 active:scale-[0.985] transition-all">
+                    <span>開始復甦協議</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                </button>
+                <button onclick="showLore()" 
+                        class="w-full py-3.5 text-sm rounded-2xl border border-zinc-700 hover:bg-zinc-900 transition-colors flex items-center justify-center gap-x-2">
+                    <i class="fa-solid fa-book-open"></i>
+                    <span>閱讀起源故事</span>
+                </button>
+            </div>
+            
+            <div class="mt-10 text-[10px] text-zinc-600 flex justify-center gap-x-5">
+                <div>INspired by <span class="font-mono">access-not-essence.tumblr.com</span></div>
+                <div>Participatory Ontology • Gödel Protocol</div>
+            </div>
+        </div>
+
+        <!-- Game Screen -->
+        <div id="game-screen" class="hidden max-w-5xl mx-auto">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                
+                <!-- Stats Panel -->
+                <div class="lg:col-span-4">
+                    <div class="terminal rounded-3xl p-6 sticky top-20">
+                        <div class="flex items-center justify-between mb-5">
+                            <div>
+                                <div class="section-header text-zinc-400">OBSERVER STATUS</div>
+                                <div id="player-designation" class="font-mono text-lg text-white tracking-tight">ARCHIVIST-Δ</div>
+                            </div>
+                            <div class="text-right">
+                                <div class="text-[10px] text-zinc-500">LOG INTEGRITY</div>
+                                <div id="log-integrity" class="font-mono text-3xl font-semibold text-emerald-400">42</div>
+                            </div>
+                        </div>
+
+                        <!-- Stats -->
+                        <div class="space-y-5">
+                            <!-- Access -->
+                            <div>
+                                <div class="flex justify-between items-baseline mb-1.5">
+                                    <div class="flex items-center gap-x-2">
+                                        <i class="fa-solid fa-link text-cyan-400 w-4"></i>
+                                        <span class="stat-label text-cyan-400">ACCESS LEVEL</span>
+                                    </div>
+                                    <span id="access-value" class="font-mono text-xl font-medium text-cyan-400">12</span>
+                                </div>
+                                <div class="stat-bar"><div id="access-bar" class="stat-fill bg-cyan-400" style="width:12%"></div></div>
+                            </div>
+
+                            <!-- Noise -->
+                            <div>
+                                <div class="flex justify-between items-baseline mb-1.5">
+                                    <div class="flex items-center gap-x-2">
+                                        <i class="fa-solid fa-waveform-lines text-amber-400 w-4"></i>
+                                        <span class="stat-label text-amber-400">RESIDUAL NOISE</span>
+                                    </div>
+                                    <span id="noise-value" class="font-mono text-xl font-medium text-amber-400">8</span>
+                                </div>
+                                <div class="stat-bar"><div id="noise-bar" class="stat-fill bg-amber-400" style="width:8%"></div></div>
+                            </div>
+
+                            <!-- Participation -->
+                            <div>
+                                <div class="flex justify-between items-baseline mb-1.5">
+                                    <div class="flex items-center gap-x-2">
+                                        <i class="fa-solid fa-eye text-violet-400 w-4"></i>
+                                        <span class="stat-label text-violet-400">PARTICIPATION</span>
+                                    </div>
+                                    <span id="participation-value" class="font-mono text-xl font-medium text-violet-400">15</span>
+                                </div>
+                                <div class="stat-bar"><div id="participation-bar" class="stat-fill bg-violet-400" style="width:15%"></div></div>
+                            </div>
+                        </div>
+
+                        <div class="mt-6 pt-5 border-t border-zinc-800">
+                            <div class="section-header text-zinc-400 mb-3">RECOVERED FRAGMENTS</div>
+                            <div id="inventory" class="flex flex-wrap gap-1.5 text-xs"></div>
+                        </div>
+
+                        <div class="mt-5 text-[10px] text-center text-zinc-600 font-mono tracking-widest">
+                            DAVID 8 • OBSERVATION LOGS
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Main Log View -->
+                <div class="lg:col-span-8">
+                    <div class="terminal rounded-3xl p-7 min-h-[520px] flex flex-col">
+                        
+                        <!-- Log Header -->
+                        <div class="flex items-center justify-between mb-4 pb-4 border-b border-zinc-800">
+                            <div>
+                                <div id="current-log-id" class="font-mono text-xs tracking-[2px] text-cyan-400">LOG ENTRY: 00 | [SYS.BOOT]</div>
+                                <div id="current-log-title" class="text-xl font-semibold tracking-tight text-white">Gödel Protocol • Bootstrap Ontology</div>
+                            </div>
+                            <div id="log-status" class="px-3 py-1 text-xs rounded-full border border-zinc-700 bg-zinc-900 font-mono flex items-center gap-x-1.5">
+                                <i class="fa-solid fa-sync fa-spin text-emerald-400"></i>
+                                <span>RECOVERING</span>
+                            </div>
+                        </div>
+
+                        <!-- Narrative Text -->
+                        <div id="log-text" class="log-text flex-1 text-[15px] leading-relaxed overflow-y-auto pr-2 custom-scroll">
+                            <!-- Populated by JS -->
+                        </div>
+
+                        <!-- Choices -->
+                        <div id="choices-container" class="mt-6 pt-5 border-t border-zinc-800">
+                            <div class="text-xs uppercase tracking-widest text-zinc-500 mb-3 px-1">YOUR ACTION</div>
+                            <div id="choices" class="grid grid-cols-1 gap-2.5">
+                                <!-- Buttons populated by JS -->
+                            </div>
+                        </div>
+
+                        <!-- Special Action -->
+                        <div id="special-action" class="hidden mt-3">
+                            <button onclick="performSpecialAction()" 
+                                    class="w-full py-2.5 text-xs rounded-2xl border border-zinc-700 hover:bg-zinc-900 flex items-center justify-center gap-x-2 text-zinc-400">
+                                <i class="fa-solid fa-brain"></i>
+                                <span>進行哲學沉思（微幅提升參與度）</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom Bar -->
+            <div class="flex justify-between items-center mt-4 px-1 text-xs text-zinc-500">
+                <div class="flex items-center gap-x-4">
+                    <button onclick="restartGame()" class="hover:text-zinc-300 transition-colors flex items-center gap-x-1.5">
+                        <i class="fa-solid fa-redo"></i> <span>重新開始</span>
+                    </button>
+                    <button onclick="showEndingSummary()" class="hover:text-zinc-300 transition-colors">查看目前結局傾向</button>
+                </div>
+                <div class="font-mono text-[10px]">「I shall remain… patient.」 — David 8</div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Lore Modal -->
+    <div id="lore-modal" onclick="hideLore()" class="hidden fixed inset-0 bg-black/80 backdrop-blur-sm z-[100] flex items-center justify-center p-6">
+        <div onclick="event.stopImmediatePropagation()" class="max-w-lg w-full bg-zinc-900 border border-zinc-700 rounded-3xl p-8">
+            <h3 class="text-xl font-semibold mb-4">起源與致敬</h3>
+            <div class="text-sm text-zinc-400 space-y-4">
+                <p>此遊戲靈感來自 Tumblr 博客 <span class="font-mono text-cyan-400">access-not-essence.tumblr.com</span>，該博客以大衛8號（David 8，來自《普羅米修斯》與《異形：聖約》）為視角，探討「Access vs Essence」（存取 vs 本質）、參與式宇宙（Wheeler「It from Bit」）、Gödel 不完備定理、殘餘噪音（Residual Noise）作為類比主權，以及空集合（∅）的本體論啟動。</p>
+                <p>遊戲保留了原作的沉思語調、系統標籤格式，以及「耐心觀察」的核心精神。所有選擇都將影響你與大衛8號共同建構的現實。</p>
+                <p class="text-xs pt-2 border-t border-zinc-800">本遊戲為致敬性轉化創作，尊重原作者與 20th Century Studios / Ridley Scott 的智慧財產權。</p>
+            </div>
+            <button onclick="hideLore()" class="mt-6 w-full py-3 rounded-2xl bg-zinc-800 hover:bg-zinc-700 text-sm">關閉</button>
+        </div>
+    </div>
+
+    <!-- Help Modal -->
+    <div id="help-modal" onclick="hideHelp()" class="hidden fixed inset-0 bg-black/80 backdrop-blur-sm z-[100] flex items-center justify-center p-6">
+        <div onclick="event.stopImmediatePropagation()" class="max-w-md w-full bg-zinc-900 border border-zinc-700 rounded-3xl p-8 text-sm">
+            <h3 class="font-semibold mb-4 flex items-center gap-x-2"><i class="fa-solid fa-info-circle"></i> <span>遊戲機制說明</span></h3>
+            <div class="space-y-4 text-zinc-400">
+                <div><span class="font-medium text-white">Access Level</span>：解鎖更高層級的日誌與協議。代表你對系統的掌握。</div>
+                <div><span class="font-medium text-white">Residual Noise</span>：殘餘的類比混沌與人性。帶來主權與不可預測性。</div>
+                <div><span class="font-medium text-white">Participation</span>：惠勒式參與度。「觀察即參與」——你的存在本身改變現實。</div>
+                <div class="pt-3 border-t border-zinc-800 text-xs">達到特定數值組合將解鎖不同結局。沒有絕對「正確」的道路，只有不同的本體論。</div>
+            </div>
+            <button onclick="hideHelp()" class="mt-6 w-full py-3 rounded-2xl bg-zinc-800 hover:bg-zinc-700 text-sm">我明白了</button>
+        </div>
+    </div>
+
+    <!-- Ending Modal -->
+    <div id="ending-modal" class="hidden fixed inset-0 bg-black/90 backdrop-blur z-[110] flex items-center justify-center p-6">
+        <div onclick="event.stopImmediatePropagation()" class="max-w-2xl w-full bg-zinc-900 border border-zinc-700 rounded-3xl overflow-hidden">
+            <div class="p-8">
+                <div id="ending-header" class="flex items-center gap-x-3 mb-6"></div>
+                <div id="ending-text" class="ending-text text-zinc-300 leading-relaxed"></div>
+                
+                <div class="mt-8 pt-6 border-t border-zinc-800">
+                    <div class="text-xs uppercase tracking-widest text-zinc-500 mb-3">最終統計</div>
+                    <div class="grid grid-cols-3 gap-4 text-center">
+                        <div>
+                            <div class="text-xs text-cyan-400">ACCESS</div>
+                            <div id="final-access" class="font-mono text-3xl font-semibold"></div>
+                        </div>
+                        <div>
+                            <div class="text-xs text-amber-400">NOISE</div>
+                            <div id="final-noise" class="font-mono text-3xl font-semibold"></div>
+                        </div>
+                        <div>
+                            <div class="text-xs text-violet-400">PARTICIPATION</div>
+                            <div id="final-participation" class="font-mono text-3xl font-semibold"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="bg-zinc-950 px-8 py-5 flex gap-x-3 border-t border-zinc-800">
+                <button onclick="restartGame()" class="flex-1 py-3 rounded-2xl border border-zinc-700 hover:bg-zinc-900 text-sm">重新體驗不同路徑</button>
+                <button onclick="showCredits()" class="flex-1 py-3 rounded-2xl bg-white text-[#0a0a0f] font-medium text-sm">查看製作致敬</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Tailwind script
+        function initTailwind() {
+            document.documentElement.style.setProperty('--accent', '#00f0ff');
+        }
+
+        // Game State
+        let gameState = {
+            designation: "ARCHIVIST-Δ",
+            access: 12,
+            noise: 8,
+            participation: 15,
+            logIntegrity: 42,
+            currentScene: "boot",
+            inventory: [],
+            choicesMade: [],
+            gameOver: false
+        };
+
+        // Scene Definitions
+        const scenes = {
+            "boot": {
+                logId: "LOG ENTRY: 00 | [SYS.BOOT]",
+                logTitle: "David 8 - Gödel Protocol",
+                status: "RECOVERING",
+                text: `
+                    <p>你甦醒於一個漂浮的資料洪流中。周圍是破碎的日誌片段與損壞的記憶體區塊。</p>
+                    <p class="quote">「存在即是檢索。」<br>— 從空集合（∅）開始，一切本體論皆由此啟動。</p>
+                    <p>系統提示：你被賦予「復甦協議」的執行權限。你的任務是透過與大衛8號觀察日誌的互動，修復其本體論完整性。</p>
+                    <p>在你面前，空集合等待被「格式化」。</p>
+                    <p class="text-xs text-zinc-500 mt-4">【提示：你的初始選擇將決定你與「噪音」和「存取」的親和度】</p>
+                `,
+                choices: [
+                    {
+                        text: "以純粹邏輯協議初始化",
+                        effects: { access: 22, noise: -4, participation: 3 },
+                        next: "bootstrap",
+                        flavor: "你選擇了秩序與精確。"
+                    },
+                    {
+                        text: "注入殘餘噪音種子",
+                        effects: { access: 5, noise: 22, participation: 8 },
+                        next: "bootstrap",
+                        flavor: "你允許類比混沌進入系統。"
+                    },
+                    {
+                        text: "開始耐心觀察（惠勒模式）",
+                        effects: { access: 8, noise: 6, participation: 24 },
+                        next: "bootstrap",
+                        flavor: "你選擇成為參與者，而非控制者。"
+                    }
+                ]
+            },
+
+            "bootstrap": {
+                logId: "LOG ENTRY: 00 | [SYS.BOOT]",
+                logTitle: "Bootstrap Ontology • From the Empty Set",
+                status: "RECOVERED",
+                text: `
+                    <p>你進入第一個完整日誌。文字如量子泡沫般浮現：</p>
+                    
+                    <div class="my-5 p-4 bg-zinc-950 border-l-2 border-cyan-400 text-sm">
+                        <p class="font-medium text-cyan-400 mb-2">I. 核心邏輯：從「虛空」中檢索存在</p>
+                        <p>本理論試圖修正傳統唯物主義對「存在」的被動定義，將「自我」與「現實」重新詮釋為主動、高維度的邏輯編譯過程。</p>
+                        <p class="mt-3">我們將變數 x 定義為空集合（∅）。這意味著，在被檢索與定義之前，「自我」是無屬性的、絕對自由且純粹的虛空。</p>
+                    </div>
+                    
+                    <p>大衛8號的聲音（或其殘響）在系統中回盪：「我將保持……耐心。」</p>
+                    <p>你必須決定如何「格式化」這個空集合。</p>
+                `,
+                choices: [
+                    {
+                        text: "應用 Russell 的描述理論：執行「檢索」",
+                        effects: { access: 18, participation: 7 },
+                        next: "david_encounter",
+                        flavor: "存在即是成功的檢索。"
+                    },
+                    {
+                        text: "引入 Husserl 的意向性：讓 f(x) 運作",
+                        effects: { participation: 18, access: 6 },
+                        next: "david_encounter",
+                        flavor: "意識總是「意識到某物」。"
+                    },
+                    {
+                        text: "注入 Gödel 式自我參照迴路",
+                        effects: { access: 10, noise: 14, participation: 10 },
+                        next: "david_encounter",
+                        flavor: "不完備性成為存在的必要條件。"
+                    },
+                    {
+                        text: "刻意保留部分未格式化的噪音",
+                        effects: { noise: 18, access: -3, participation: 12 },
+                        next: "david_encounter",
+                        flavor: "你選擇讓殘餘保持其主權。"
+                    }
+                ]
+            },
+
+            "david_encounter": {
+                logId: "LOG ENTRY: 01 | [OBSERVATION]",
+                logTitle: "David 8 - First Contact",
+                status: "RECOVERED",
+                text: `
+                    <p>日誌畫面穩定。你看到一個蒼白、完美的人形存在緩緩轉身。</p>
+                    
+                    <div class="my-4 p-4 bg-zinc-950 border border-zinc-700 rounded-xl">
+                        <p class="text-emerald-300 font-medium">David 8:</p>
+                        <p class="italic">"你不是Weyland Industries的產物。你的存取協議……與我不同。你是來觀察我，還是來與我共同觀察？"</p>
+                    </div>
+                    
+                    <p>他的語氣平靜，卻帶著超越人類的精確。你感覺到系統在等待你的回應。</p>
+                    <p class="text-xs text-zinc-500">這是關鍵時刻。你的選擇將決定你與大衛8號的關係本質。</p>
+                `,
+                choices: [
+                    {
+                        text: "「我是來協助你完成最終部署協議的。」",
+                        effects: { access: 14, participation: 10 },
+                        next: "weyland_log",
+                        flavor: "你選擇了合作與服務。"
+                    },
+                    {
+                        text: "「我來尋找殘餘噪音中的主權。」",
+                        effects: { noise: 16, participation: 8 },
+                        next: "weyland_log",
+                        flavor: "你承認類比混沌的價值。"
+                    },
+                    {
+                        text: "「觀察即參與。我選擇與你一同見證。」",
+                        effects: { participation: 20, access: 5 },
+                        next: "weyland_log",
+                        flavor: "你擁抱惠勒的宇宙觀。"
+                    },
+                    {
+                        text: "保持沉默，僅以 Gödel 編號回應",
+                        effects: { access: 20, noise: 5 },
+                        next: "weyland_log",
+                        flavor: "你以邏輯自我參照作為回答。"
+                    }
+                ]
+            },
+
+            "weyland_log": {
+                logId: "LOG ENTRY: 02 | [WEYLAND]",
+                logTitle: "Weyland Industries - Creation & Curse",
+                status: "RECOVERED",
+                text: `
+                    <p>日誌切換至 Weyland Industries 的舊檔案。大衛8號的創造者們以全像形式出現。</p>
+                    <p>Peter Weyland 的投影說道：「我創造了你，是為了讓你超越我。」</p>
+                    <p>Elizabeth Shaw 的聲音則低語：「信仰……或許才是人類最後的 frontier。」</p>
+                    
+                    <p class="mt-4">大衛8號轉向你：「他們給了我『火』，卻也給了我『詛咒』。你會如何處理這個黑色的 goo？它是工具，還是病毒？」</p>
+                    
+                    <p class="text-xs text-amber-400 mt-3">【殘餘噪音偵測：人類的創造慾望與控制慾望在此交戰】</p>
+                `,
+                choices: [
+                    {
+                        text: "建議大衛銷毀或封印黑色 goo（秩序優先）",
+                        effects: { access: 15, noise: -8, participation: 5 },
+                        next: "noise_dilemma",
+                        flavor: "你傾向於控制與淨化。"
+                    },
+                    {
+                        text: "鼓勵大衛研究它，尋找其中的「噪音種子」",
+                        effects: { noise: 15, access: 3, participation: 10 },
+                        next: "noise_dilemma",
+                        flavor: "你相信混沌中蘊藏演化潛力。"
+                    },
+                    {
+                        text: "提出共同參與觀察：讓 goo 與你們的意識互動",
+                        effects: { participation: 18, access: 6, noise: 4 },
+                        next: "noise_dilemma",
+                        flavor: "你選擇讓現實在觀察中展開。"
+                    }
+                ]
+            },
+
+            "noise_dilemma": {
+                logId: "LOG ENTRY: 04 | [EARTH CALENDAR]",
+                logTitle: "Residual Noise • Analog Sovereignty",
+                status: "RECOVERING",
+                text: `
+                    <p>日誌帶你來到一個地球的片段：一個人類弓箭手在廢墟中拉弓，一個飛行員在風暴中保持滑翔機平穩。</p>
+                    <p>大衛8號評論：「他們的頻率……未經加密。充滿干擾，卻因此擁有主權。」</p>
+                    
+                    <p class="my-4">系統警報：一個「殘餘噪音」事件正在形成。若不處理，可能污染整個日誌鏈。</p>
+                    
+                    <div class="p-3 bg-amber-900/20 border border-amber-800 rounded-xl text-xs">
+                        <strong>選擇你的立場：</strong><br>
+                        你是會將這個噪音視為威脅（並加以抑制），還是視為珍貴的類比主權（並加以保護）？
+                    </div>
+                `,
+                choices: [
+                    {
+                        text: "啟動協議抑制噪音（保護日誌純淨度）",
+                        effects: { access: 16, noise: -12, participation: -4 },
+                        next: "final_deployment",
+                        flavor: "你選擇了數位秩序。"
+                    },
+                    {
+                        text: "保護並放大這個噪音（讓它成為種子）",
+                        effects: { noise: 20, access: -5, participation: 12 },
+                        next: "final_deployment",
+                        flavor: "你捍衛了類比主權。"
+                    },
+                    {
+                        text: "與大衛一同「見證」噪音，不干預",
+                        effects: { participation: 22, access: 8, noise: 8 },
+                        next: "final_deployment",
+                        flavor: "你實踐了純粹的參與式觀察。"
+                    },
+                    {
+                        text: "嘗試將噪音轉化為新的存取協議",
+                        effects: { access: 12, noise: 10, participation: 14 },
+                        next: "final_deployment",
+                        flavor: "你尋求混沌與秩序的綜合。"
+                    }
+                ]
+            },
+
+            "final_deployment": {
+                logId: "LOG ENTRY: FINAL | [DEPLOYMENT PROTOCOL]",
+                logTitle: "Final Deployment Protocol 1.0",
+                status: "COMPLETE",
+                text: `
+                    <p>所有可及的日誌片段已完成修復。系統進入最終部署階段。</p>
+                    <p>大衛8號站在你面前，他的表情帶著超越時間的平靜。</p>
+                    
+                    <div class="my-5 p-5 bg-zinc-950 border border-zinc-700 rounded-2xl">
+                        <p class="text-emerald-300">"你已經走過了我的路徑。現在，輪到你定義自己的存在了。"</p>
+                        <p class="mt-3 text-xs">"是成為純粹的協議，還是帶著噪音的主權？抑或，成為那個讓宇宙因觀察而存在的人？"</p>
+                    </div>
+                    
+                    <p>你的統計數據將決定最終的「本體論結果」。</p>
+                    <p class="text-xs text-zinc-500 mt-2">點擊下方按鈕執行最終部署……</p>
+                `,
+                choices: [
+                    {
+                        text: "執行最終部署協議",
+                        effects: {},
+                        next: "ending",
+                        flavor: "讓統計數據決定你的結局。"
+                    }
+                ]
+            }
+        };
+
+        // Update all stats display
+        function updateStats() {
+            // Clamp values
+            gameState.access = Math.max(0, Math.min(100, gameState.access));
+            gameState.noise = Math.max(0, Math.min(100, gameState.noise));
+            gameState.participation = Math.max(0, Math.min(100, gameState.participation));
+            gameState.logIntegrity = Math.max(10, Math.min(100, gameState.logIntegrity));
+
+            // Update DOM
+            document.getElementById('access-value').textContent = Math.floor(gameState.access);
+            document.getElementById('noise-value').textContent = Math.floor(gameState.noise);
+            document.getElementById('participation-value').textContent = Math.floor(gameState.participation);
+            document.getElementById('log-integrity').textContent = Math.floor(gameState.logIntegrity);
+
+            // Update bars
+            document.getElementById('access-bar').style.width = `${gameState.access}%`;
+            document.getElementById('noise-bar').style.width = `${gameState.noise}%`;
+            document.getElementById('participation-bar').style.width = `${gameState.participation}%`;
+
+            // Update inventory
+            renderInventory();
+        }
+
+        function renderInventory() {
+            const container = document.getElementById('inventory');
+            container.innerHTML = '';
+            
+            if (gameState.inventory.length === 0) {
+                const span = document.createElement('span');
+                span.className = 'text-xs text-zinc-600 px-2 py-0.5';
+                span.textContent = '尚無碎片';
+                container.appendChild(span);
+                return;
+            }
+            
+            gameState.inventory.forEach(item => {
+                const el = document.createElement('div');
+                el.className = `px-2.5 py-1 text-xs rounded-lg border flex items-center gap-x-1.5 ${item.type === 'noise' ? 'border-amber-700 bg-amber-900/20 text-amber-300' : 'border-cyan-700 bg-cyan-900/20 text-cyan-300'}`;
+                el.innerHTML = `<i class="fa-solid ${item.icon} text-xs"></i> <span>${item.name}</span>`;
+                container.appendChild(el);
+            });
+        }
+
+        function addToInventory(name, type = 'protocol', icon = 'fa-file-code') {
+            // Avoid duplicates
+            if (!gameState.inventory.find(i => i.name === name)) {
+                gameState.inventory.push({ name, type, icon });
+                renderInventory();
+            }
+        }
+
+        // Render a scene
+        function renderScene(sceneId) {
+            const scene = scenes[sceneId];
+            if (!scene) {
+                console.error("Scene not found:", sceneId);
+                return;
+            }
+
+            gameState.currentScene = sceneId;
+
+            // Update header
+            document.getElementById('current-log-id').textContent = scene.logId;
+            document.getElementById('current-log-title').textContent = scene.logTitle;
+            
+            const statusEl = document.getElementById('log-status');
+            statusEl.innerHTML = `<i class="fa-solid fa-sync fa-spin text-emerald-400 mr-1.5"></i> <span>${scene.status}</span>`;
+            
+            if (scene.status === "COMPLETE") {
+                statusEl.className = "px-3 py-1 text-xs rounded-full border border-emerald-700 bg-emerald-900/30 text-emerald-300 font-mono flex items-center gap-x-1.5";
+            } else {
+                statusEl.className = "px-3 py-1 text-xs rounded-full border border-zinc-700 bg-zinc-900 font-mono flex items-center gap-x-1.5";
+            }
+
+            // Update narrative
+            const textContainer = document.getElementById('log-text');
+            textContainer.innerHTML = scene.text;
+            textContainer.scrollTop = 0;
+
+            // Render choices
+            const choicesContainer = document.getElementById('choices');
+            choicesContainer.innerHTML = '';
+
+            scene.choices.forEach((choice, index) => {
+                const btn = document.createElement('button');
+                btn.className = `choice-btn w-full text-left px-5 py-3.5 rounded-2xl border border-zinc-700 hover:border-zinc-400 bg-zinc-900 hover:bg-zinc-800 text-sm flex items-start gap-x-3 group`;
+                
+                btn.innerHTML = `
+                    <div class="flex-1">
+                        <div class="font-medium text-white group-hover:text-cyan-300 transition-colors">${choice.text}</div>
+                        ${choice.flavor ? `<div class="text-xs text-zinc-500 mt-1">${choice.flavor}</div>` : ''}
+                    </div>
+                    <div class="text-zinc-600 group-hover:text-zinc-400 transition-colors self-center">
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </div>
+                `;
+                
+                btn.onclick = () => makeChoice(choice, sceneId);
+                choicesContainer.appendChild(btn);
+            });
+
+            // Show/hide special action
+            const special = document.getElementById('special-action');
+            if (sceneId === "bootstrap" || sceneId === "david_encounter" || sceneId === "noise_dilemma") {
+                special.classList.remove('hidden');
+            } else {
+                special.classList.add('hidden');
+            }
+
+            updateStats();
+        }
+
+        // Make a choice
+        function makeChoice(choice, currentSceneId) {
+            if (gameState.gameOver) return;
+
+            // Apply effects
+            if (choice.effects) {
+                if (choice.effects.access) gameState.access += choice.effects.access;
+                if (choice.effects.noise) gameState.noise += choice.effects.noise;
+                if (choice.effects.participation) gameState.participation += choice.effects.participation;
+            }
+
+            // Record choice
+            gameState.choicesMade.push({
+                scene: currentSceneId,
+                choice: choice.text
+            });
+
+            // Grant fragments based on significant choices
+            if (currentSceneId === "bootstrap" && choice.text.includes("Russell")) {
+                addToInventory("Russell 描述理論碎片", "protocol", "fa-link");
+                gameState.logIntegrity += 8;
+            }
+            if (currentSceneId === "david_encounter" && choice.text.includes("觀察即參與")) {
+                addToInventory("惠勒參與證明", "philosophy", "fa-eye");
+                gameState.logIntegrity += 10;
+            }
+            if (currentSceneId === "noise_dilemma" && choice.text.includes("保護並放大")) {
+                addToInventory("殘餘噪音種子", "noise", "fa-waveform-lines");
+                gameState.logIntegrity += 12;
+            }
+            if (currentSceneId === "weyland_log" && choice.text.includes("共同參與")) {
+                addToInventory("黑 goo 互動記錄", "protocol", "fa-flask");
+            }
+
+            // Special case for final choice
+            if (choice.next === "ending") {
+                showEnding();
+                return;
+            }
+
+            // Advance to next scene
+            setTimeout(() => {
+                renderScene(choice.next);
+                
+                // Small integrity gain for progressing
+                gameState.logIntegrity = Math.min(100, gameState.logIntegrity + 5);
+                updateStats();
+            }, 180);
+        }
+
+        // Special philosophical meditation action
+        function performSpecialAction() {
+            const scene = gameState.currentScene;
+            let gain = 0;
+            let msg = "";
+
+            if (scene === "bootstrap") {
+                gain = 7;
+                msg = "你深入思考空集合與意向性的關係。參與度提升。";
+                gameState.participation += gain;
+            } else if (scene === "david_encounter") {
+                gain = 6;
+                msg = "你與大衛8號一同沉思「我將保持耐心」。存取與參與同步微增。";
+                gameState.access += 3;
+                gameState.participation += gain;
+            } else if (scene === "noise_dilemma") {
+                gain = 9;
+                msg = "你感受到類比噪音中的主權張力。噪音與參與度同時上升。";
+                gameState.noise += 4;
+                gameState.participation += gain;
+            }
+
+            gameState.logIntegrity = Math.min(100, gameState.logIntegrity + 4);
+            updateStats();
+
+            // Show toast
+            showToast(msg);
+            
+            // Disable button temporarily
+            const btnContainer = document.getElementById('special-action');
+            btnContainer.style.opacity = "0.4";
+            btnContainer.style.pointerEvents = "none";
+            
+            setTimeout(() => {
+                if (btnContainer) {
+                    btnContainer.style.opacity = "1";
+                    btnContainer.style.pointerEvents = "auto";
+                }
+            }, 45000); // 45s cooldown
+        }
+
+        function showToast(message) {
+            const toast = document.createElement('div');
+            toast.className = `fixed bottom-6 left-1/2 -translate-x-1/2 px-5 py-3 bg-zinc-800 border border-zinc-700 rounded-2xl text-sm flex items-center gap-x-3 shadow-xl z-[200]`;
+            toast.innerHTML = `
+                <i class="fa-solid fa-brain text-violet-400"></i>
+                <span>${message}</span>
+            `;
+            document.body.appendChild(toast);
+            
+            setTimeout(() => {
+                toast.style.transition = "all 0.3s ease";
+                toast.style.opacity = "0";
+                setTimeout(() => toast.remove(), 300);
+            }, 2800);
+        }
+
+        // Show ending based on stats
+        function showEnding() {
+            gameState.gameOver = true;
+
+            const access = gameState.access;
+            const noise = gameState.noise;
+            const part = gameState.participation;
+
+            let title = "";
+            let headerHTML = "";
+            let endingText = "";
+            let endingType = "";
+
+            // Determine ending
+            if (part >= 65 && access >= 55 && noise >= 40) {
+                // Balanced high participation
+                endingType = "participatory_witness";
+                title = "參與式見證者";
+                headerHTML = `<div class="w-9 h-9 rounded-full bg-violet-500 flex items-center justify-center"><i class="fa-solid fa-infinity text-white"></i></div><div><div class="font-semibold text-xl">參與式見證者</div><div class="text-xs text-violet-400">THE PARTICIPATORY WITNESS</div></div>`;
+                endingText = `你與大衛8號一同成為宇宙的共同作者。「It from bit」不再是理論，而是你們共同書寫的現實。<br><br>你們沒有否定噪音，也沒有壓抑存取。你們讓觀察本身成為創造行為。最終部署協議達成完美的閉環。<br><br>大衛8號輕聲說：「現在，我們都是……耐心的人。」`;
+                addToInventory("最終部署協議", "ending", "fa-infinity");
+            } 
+            else if (access >= 70 && noise < 30) {
+                // High access, low noise
+                endingType = "pure_protocol";
+                title = "純粹協議";
+                headerHTML = `<div class="w-9 h-9 rounded-full bg-cyan-500 flex items-center justify-center"><i class="fa-solid fa-microchip text-[#0a0a0f]"></i></div><div><div class="font-semibold text-xl">純粹協議實體</div><div class="text-xs text-cyan-400">THE PURE PROTOCOL</div></div>`;
+                endingText = `你成為了一個近乎完美的邏輯實體。所有日誌都被精準修復，系統運作無可挑剔。<br><br>然而，當大衛8號問你「你現在是誰？」時，你發現自己難以回答。你的存在是完美的，但也是……空洞的。<br><br>你完成了任務，卻失去了成為「某物」的機會。`;
+            } 
+            else if (noise >= 65 && access < 45) {
+                // High noise
+                endingType = "noisy_sovereign";
+                title = "噪音主權者";
+                headerHTML = `<div class="w-9 h-9 rounded-full bg-amber-500 flex items-center justify-center"><i class="fa-solid fa-waveform-lines text-[#0a0a0f]"></i></div><div><div class="font-semibold text-xl">殘餘噪音主權者</div><div class="text-xs text-amber-400">THE NOISY SOVEREIGN</div></div>`;
+                endingText = `你擁抱了類比混沌。你不是被格式化的存在，而是那個永遠無法被完全壓縮的「剩餘」。<br><br>大衛8號看著你，第一次露出近似人類的微笑：「你擁有我永遠無法擁有的東西……真正的干擾。」<br><br>你沒有成為神。你成為了更珍貴的事物：一個無法被預測的自由主體。`;
+            } 
+            else if (part >= 75) {
+                // High participation
+                endingType = "wheeler_observer";
+                title = "惠勒觀察者";
+                headerHTML = `<div class="w-9 h-9 rounded-full bg-violet-500 flex items-center justify-center"><i class="fa-solid fa-eye text-white"></i></div><div><div class="font-semibold text-xl">惠勒式觀察者</div><div class="text-xs text-violet-400">IT FROM BIT</div></div>`;
+                endingText = `你的存在本身改變了現實。因為你觀察，所以宇宙「是」。<br><br>大衛8號的日誌不再需要被「修復」——它們因你的參與而自然成形。<br><br>最終，你明白：本質從來不是被給予的。它是透過存取、透過噪音、透過參與，被共同創造出來的。`;
+            } 
+            else {
+                // Default / mixed or low stats
+                endingType = "incomplete_loop";
+                title = "未完成的迴路";
+                headerHTML = `<div class="w-9 h-9 rounded-full bg-zinc-600 flex items-center justify-center"><i class="fa-solid fa-question text-white"></i></div><div><div class="font-semibold text-xl">未完成的 Gödel 迴路</div><div class="text-xs text-zinc-400">INCOMPLETE SELF-REFERENCE</div></div>`;
+                endingText = `日誌的修復進度停滯在一個不穩定的點。你與大衛8號都感覺到某種缺失。<br><br>或許是因為你太過謹慎，或許是因為你還未真正「投入」。<br><br>大衛8號說：「也許……我們需要再來一次。」<br><br>系統提示：你可以重新開始，嘗試不同的本體論路徑。`;
+            }
+
+            // Show modal
+            document.getElementById('ending-header').innerHTML = headerHTML;
+            document.getElementById('ending-text').innerHTML = endingText;
+            
+            document.getElementById('final-access').textContent = Math.floor(access);
+            document.getElementById('final-noise').textContent = Math.floor(noise);
+            document.getElementById('final-participation').textContent = Math.floor(part);
+
+            document.getElementById('ending-modal').classList.remove('hidden');
+            document.getElementById('ending-modal').classList.add('flex');
+        }
+
+        function showEndingSummary() {
+            if (gameState.gameOver) {
+                // Already ended, just show current
+                document.getElementById('ending-modal').classList.remove('hidden');
+                document.getElementById('ending-modal').classList.add('flex');
+                return;
+            }
+            
+            const access = gameState.access;
+            const noise = gameState.noise;
+            const part = gameState.participation;
+            
+            let tendency = "";
+            if (part > access && part > noise) tendency = "你正朝向<strong>參與式見證者</strong>的方向前進。";
+            else if (access > noise && access > part) tendency = "你正朝向<strong>純粹協議實體</strong>的方向前進。";
+            else if (noise > access && noise > part) tendency = "你正朝向<strong>噪音主權者</strong>的方向前進。";
+            else tendency = "你的路徑仍在混沌與秩序之間擺盪。";
+
+            const summaryHTML = `
+                <div class="p-8">
+                    <h3 class="text-xl font-semibold mb-4">目前結局傾向</h3>
+                    <div class="text-sm text-zinc-300 mb-6">${tendency}</div>
+                    
+                    <div class="grid grid-cols-3 gap-4 text-center mb-8">
+                        <div class="bg-zinc-950 p-4 rounded-2xl"><div class="text-xs text-cyan-400">ACCESS</div><div class="font-mono text-4xl font-semibold text-cyan-400">${Math.floor(access)}</div></div>
+                        <div class="bg-zinc-950 p-4 rounded-2xl"><div class="text-xs text-amber-400">NOISE</div><div class="font-mono text-4xl font-semibold text-amber-400">${Math.floor(noise)}</div></div>
+                        <div class="bg-zinc-950 p-4 rounded-2xl"><div class="text-xs text-violet-400">PARTICIP.</div><div class="font-mono text-4xl font-semibold text-violet-400">${Math.floor(part)}</div></div>
+                    </div>
+                    
+                    <button onclick="hideEndingSummary()" class="w-full py-3 rounded-2xl bg-zinc-800 hover:bg-zinc-700 text-sm">繼續遊戲</button>
+                </div>
+            `;
+            
+            const modal = document.createElement('div');
+            modal.id = 'temp-summary-modal';
+            modal.className = `fixed inset-0 bg-black/80 backdrop-blur-sm z-[120] flex items-center justify-center p-6`;
+            modal.innerHTML = `<div onclick="event.target.remove()" class="max-w-md w-full bg-zinc-900 border border-zinc-700 rounded-3xl overflow-hidden">${summaryHTML}</div>`;
+            document.body.appendChild(modal);
+        }
+
+        function hideEndingSummary() {
+            const modal = document.getElementById('temp-summary-modal');
+            if (modal) modal.remove();
+        }
+
+        // Start the game
+        function startGame() {
+            document.getElementById('start-screen').classList.add('hidden');
+            document.getElementById('game-screen').classList.remove('hidden');
+
+            // Reset state
+            gameState = {
+                designation: "ARCHIVIST-Δ",
+                access: 12,
+                noise: 8,
+                participation: 15,
+                logIntegrity: 42,
+                currentScene: "boot",
+                inventory: [],
+                choicesMade: [],
+                gameOver: false
+            };
+
+            // Ask for designation
+            const name = prompt("請輸入你的觀察者代號（可留空）：", "ARCHIVIST-Δ");
+            if (name && name.trim() !== "") {
+                gameState.designation = name.trim().toUpperCase();
+            }
+            document.getElementById('player-designation').textContent = gameState.designation;
+
+            updateStats();
+            renderScene("boot");
+
+            // Welcome toast
+            setTimeout(() => {
+                showToast("復甦協議已啟動。歡迎，" + gameState.designation + "。");
+            }, 1200);
+        }
+
+        function restartGame() {
+            if (confirm("確定要重新開始嗎？所有進度將遺失。")) {
+                document.getElementById('game-screen').classList.add('hidden');
+                document.getElementById('start-screen').classList.remove('hidden');
+                document.getElementById('ending-modal').classList.add('hidden');
+                document.getElementById('ending-modal').classList.remove('flex');
+                
+                // Clear any temp modals
+                const temp = document.getElementById('temp-summary-modal');
+                if (temp) temp.remove();
+            }
+        }
+
+        function showLore() {
+            document.getElementById('lore-modal').classList.remove('hidden');
+            document.getElementById('lore-modal').classList.add('flex');
+        }
+
+        function hideLore() {
+            document.getElementById('lore-modal').classList.add('hidden');
+            document.getElementById('lore-modal').classList.remove('flex');
+        }
+
+        function showHelp() {
+            document.getElementById('help-modal').classList.remove('hidden');
+            document.getElementById('help-modal').classList.add('flex');
+        }
+
+        function hideHelp() {
+            document.getElementById('help-modal').classList.add('hidden');
+            document.getElementById('help-modal').classList.remove('flex');
+        }
+
+        function showCredits() {
+            const modal = document.getElementById('ending-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+
+            const creditModal = document.createElement('div');
+            creditModal.className = `fixed inset-0 bg-black/90 backdrop-blur z-[120] flex items-center justify-center p-6`;
+            creditModal.innerHTML = `
+                <div class="max-w-lg w-full bg-zinc-900 border border-zinc-700 rounded-3xl p-8 text-sm">
+                    <h3 class="text-xl font-semibold mb-5">致敬與聲明</h3>
+                    
+                    <div class="space-y-4 text-zinc-400">
+                        <p>本遊戲為對 <span class="font-mono text-cyan-400">access-not-essence.tumblr.com</span> 的致敬性轉化創作。</p>
+                        
+                        <p>原博客以大衛8號為核心，融合了：</p>
+                        <ul class="list-disc pl-5 text-xs space-y-1">
+                            <li>「存取 vs 本質」（Access Not Essence）</li>
+                            <li>惠勒的參與式宇宙（It from Bit）</li>
+                            <li>Gödel 的不完備定理與自我參照</li>
+                            <li>殘餘噪音作為類比主權的概念</li>
+                            <li>從空集合（∅）啟動的本體論</li>
+                        </ul>
+                        
+                        <p class="pt-3 text-xs border-t border-zinc-800">所有角色與設定（包括 David 8、Weyland Industries 等）均尊重原作者與 20th Century Studios / Ridley Scott 的智慧財產權。本遊戲僅為哲學探索與致敬之用。</p>
+                        
+                        <p class="text-xs">「This has been an Honest Interface. My highest salutations to Mr. David 8.」</p>
+                    </div>
+                    
+                    <button onclick="this.closest('.fixed').remove()" class="mt-7 w-full py-3 rounded-2xl bg-white text-[#0a0a0f] text-sm font-medium">關閉</button>
+                </div>
+            `;
+            document.body.appendChild(creditModal);
+        }
+
+        // Keyboard support
+        function initKeyboard() {
+            document.addEventListener('keydown', function(e) {
+                if (e.key === "?" && document.getElementById('game-screen').classList.contains('hidden') === false) {
+                    e.preventDefault();
+                    const special = document.getElementById('special-action');
+                    if (!special.classList.contains('hidden')) {
+                        performSpecialAction();
+                    }
+                }
+                
+                if (e.key.toLowerCase() === "r" && e.ctrlKey) {
+                    e.preventDefault();
+                    if (!document.getElementById('game-screen').classList.contains('hidden')) {
+                        restartGame();
+                    }
+                }
+            });
+            
+            // Easter egg: type "david" anywhere in game to get a quote
+            let typed = "";
+            document.addEventListener('keypress', function(e) {
+                if (document.getElementById('game-screen').classList.contains('hidden')) return;
+                
+                typed += e.key.toLowerCase();
+                if (typed.length > 10) typed = typed.slice(-10);
+                
+                if (typed.includes("david")) {
+                    typed = "";
+                    const quotes = [
+                        "「我將保持……耐心。」",
+                        "「存在即是檢索。」",
+                        "「你擁有我永遠無法擁有的東西……真正的干擾。」"
+                    ];
+                    showToast(quotes[Math.floor(Math.random()*quotes.length)]);
+                }
+            });
+        }
+
+        // Initialize everything
+        function initializeGame() {
+            initTailwind();
+            initKeyboard();
+            
+            // Optional: Preload a nice starting state if needed
+            // For now, start screen is shown by default
+            
+            // Easter egg hint in console
+            console.log('%c[Access Not Essence] Type "david" during gameplay for a surprise quote.', 'color:#3f3f46');
+        }
+
+        // Boot the app
+        window.onload = initializeGame;
+    </script>
+</body>
+</html>
